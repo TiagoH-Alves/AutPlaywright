@@ -1,0 +1,26 @@
+{
+  "name": "autplay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Framework profissional de automação web com Playwright, TypeScript e BDD em Gherkin",
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test": "playwright test",
+    "test:ui": "playwright test tests/ui",
+    "test:smoke": "playwright test tests/smoke",
+    "test:regression": "playwright test tests/regression",
+    "test:e2e": "playwright test tests/e2e",
+    "test:bdd": "node -r ts-node/register src/test/runner/RunTest.ts",
+    "report": "playwright show-report",
+    "prepare:browsers": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.0.0",
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.10.1",
+    "dotenv": "^16.4.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.3"
+  }
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadastro SaúdeAmiga</title>
+    <style>
+      body { font-family: Arial, sans-serif; padding: 24px; }
+      form { max-width: 700px; display: grid; gap: 10px; }
+      .message { margin-top: 12px; font-weight: bold; }
+      .success { color: green; }
+      .error { color: red; }
+    </style>
+  </head>
+  <body>
+    <h1>Cadastro de Usuário</h1>
+    <form>
+      <label>Nome <input name="nome" /></label>
+      <label>Sobrenome <input name="sobrenome" /></label>
+      <label>CPF <input name="cpf" /></label>
+      <label>Data de Nascimento <input name="nascimento" /></label>
+      <label>E-mail <input name="email" type="email" /></label>
+      <label>Telefone <input name="telefone" /></label>
+      <label>CEP <input name="cep" /></label>
+      <label>Endereço <input name="endereco" /></label>
+      <label>Estado <select name="estado"><option>São Paulo</option><option>Rio de Janeiro</option></select></label>
+      <label>Cidade <select name="cidade"><option>São Paulo</option><option>Rio de Janeiro</option></select></label>
+      <label>Sexo <select name="sexo"><option>Masculino</option><option>Feminino</option></select></label>
+      <label>Contato Preferencial <select name="contato"><option>E-mail</option><option>Telefone</option></select></label>
+      <label>Documento <input type="file" /></label>
+      <button type="button" onclick="mostrarMensagem()">Enviar</button>
+      <div id="mensagem" class="message"></div>
+    </form>
+    <script>
+      function mostrarMensagem() {
+        const mensagem = document.getElementById('mensagem');
+        const campos = document.querySelectorAll('input, select');
+        const obrigatorios = Array.from(campos).some((campo) => campo.value === '');
+        if (obrigatorios) {
+          mensagem.className = 'message error';
+          mensagem.textContent = 'Valide os campos obrigatórios!';
+        } else {
+          mensagem.className = 'message success';
+          mensagem.textContent = 'Cadastro realizado com sucesso.';
+        }
+      }
+    </script>
+  </body>
+</html>
